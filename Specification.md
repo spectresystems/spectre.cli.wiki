@@ -85,7 +85,7 @@ Commands:
 Usage: example.exe foo [options] [command]
 
 Options:
-  -f|--foo    Shows the foo
+  -f|--foo [VALUE]    Shows the foo
 
 Commands:
   bar         Performs the bar
@@ -97,7 +97,7 @@ Commands:
 Usage: example.exe foo bar [options] [command]
 
 Options:
-  -b|--bar    Performs the bar (required).
+  -b|--bar <VALUE>    Performs the bar (required).
 
 Commands:
   qux         Quxxes the bar and foo
