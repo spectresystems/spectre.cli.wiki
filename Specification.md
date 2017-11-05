@@ -1,5 +1,3 @@
-# Specification
-
 This specification does not describe the current state of the library, but where we want it to go.
 
 * Example
