@@ -14,6 +14,7 @@ This specification does not describe the current state of the library, but where
 public sealed class FooSettings
 {
     [Option("-f|--f [VALUE]")]
+    [Description("Sets the foo.")]
     public string Foo { get;set; }
 }
 
@@ -21,6 +22,7 @@ public sealed class BarSettings
 {
     [Option("-b|--bar <VALUE>")]
     [TypeConverter(typeof(BarConverter))]
+    [Description("Resets the bar.")]
     public string Bar { get;set; }
 }
 
@@ -85,7 +87,7 @@ Commands:
 Usage: example.exe foo [options] [command]
 
 Options:
-  -f|--foo [VALUE]    Shows the foo
+  -f|--foo [VALUE]    Sets the foo.
 
 Commands:
   bar         Performs the bar
@@ -97,7 +99,7 @@ Commands:
 Usage: example.exe foo bar [options] [command]
 
 Options:
-  -b|--bar <VALUE>    Performs the bar (required).
+  -b|--bar <VALUE>    Resets the bar (required).
 
 Commands:
   qux         Quxxes the bar and foo
