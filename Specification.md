@@ -13,7 +13,7 @@ This specification does not describe the current state of the library, but where
 ```csharp
 public sealed class FooSettings
 {
-    [Option("-f|--f [VALUE]")]
+    [Option("-f|--foo [VALUE]")]
     [Description("Sets the foo.")]
     public string Foo { get;set; }
 }
