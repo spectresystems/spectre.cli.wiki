@@ -30,6 +30,7 @@ public sealed class QuxSettings
 {
     [Argument("<VALUE>")]
     [DefaultValue(1)]
+    [Description("The flux capacitor threshold.")]
     public int Qux { get;set; }
 }
 
@@ -111,5 +112,5 @@ Commands:
 Usage: example.exe foo bar qux <QUX>
 
 Arguments:
-  <QUX>       Quxxes the bar and foo (required).
+  <QUX>       The flux capacitor threshold (required).
 ```
