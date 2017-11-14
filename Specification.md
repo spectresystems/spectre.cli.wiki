@@ -28,7 +28,7 @@ public sealed class BarSettings
 
 public sealed class QuxSettings
 {
-    [Argument("<VALUE>")]
+    [Argument(1, "<VALUE>")]
     [DefaultValue(1)]
     [Description("The flux capacitor threshold.")]
     public int Qux { get;set; }
