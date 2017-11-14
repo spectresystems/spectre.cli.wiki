@@ -1,6 +1,6 @@
 The process to execute the command looks something like this:
 
-`Configure model` -> `Build model` -> `Parse command tree` -> `Binding` -> `Invocation`
+`Configure model` -> `Build reflection model` -> `Parse command tree` -> `Binding` -> `Invocation`
 
 ### 1. Configure model
 
