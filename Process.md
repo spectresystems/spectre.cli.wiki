@@ -7,7 +7,7 @@ The process to execute the command looks something like this:
 In the configuration step, we let the consumer of the API specify
 the overall command structure.
 
-### 2. Build model
+### 2. Build reflection model
 
 We then build a model that represents the commands and their options,
 argument and other settings such as description.
