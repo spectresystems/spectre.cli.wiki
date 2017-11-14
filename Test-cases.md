@@ -61,7 +61,7 @@ config.AddCommand<DogCommand>("dog");
 ```
 
 ```
-./program.exe dog-12 --good-boy --name Rufus --alive
+./program.exe dog 12 --good-boy --name Rufus --alive
 
 Age=12
 GoodBoy=true
