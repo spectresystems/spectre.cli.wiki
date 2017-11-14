@@ -4,7 +4,6 @@
 public class AnimalSettings
 {
     [Option("-a|--alive [VALUE]")]
-    [Description("Indicates whether or not the animal is alive.")]
     public bool IsAlive { get; set; }
 }
 
