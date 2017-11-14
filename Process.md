@@ -1,15 +1,13 @@
-## Process
-
 The process to execute the command looks something like this:
 
 `Configure model` -> `Build model` -> `Parse command tree` -> `Binding` -> `Invocation`
 
-#### Configure model
+### Configure model
 
 In the configuration step, we let the consumer of the API specify
 the overall command structure.
 
-#### Build model
+### Build model
 
 We then build a model that represents the commands and their options,
 argument and other settings such as description.
