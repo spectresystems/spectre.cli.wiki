@@ -1,3 +1,37 @@
+## Model
+
+```csharp
+public class AnimalSettings
+{
+    [Option("-a|--alive [VALUE]")]
+    [Description("Indicates whether or not the animal is alive.")]
+    public bool IsAlive { get; set; }
+}
+
+public class MammalSettings : AnimalSettings
+{
+    [Option("--name <VALUE>")]
+    public string Name { get; set; }
+}
+
+public class DogSettings : MammalSettings
+{
+    [Option("-g|--good-boy [VALUE]")]
+    public bool GoodBoy { get; set; }
+
+    [Argument(0, "[AGE]")]
+    public int Age { get; set; }
+}
+
+public class DogCommand : Command<DogSettings>
+{
+}
+
+public class HorseCommand : Command<MammalSettings>
+{
+}
+```
+
 ## Test case #1
 
 ```csharp
