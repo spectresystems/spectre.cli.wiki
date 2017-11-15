@@ -11,33 +11,32 @@ This specification does not describe the current state of the library, but where
 ### Code
 
 ```csharp
-public sealed class FooSettings
+public abstract class FooSettings
 {
-    [Option("-f|--foo [VALUE]")]
+    [CommandOption("-f|--foo [FOO]")]
     [Description("Sets the foo.")]
-    public string Foo { get;set; }
+    public string Foo { get; set; }
 }
 
-public sealed class BarSettings
+public abstract class BarSettings : FooSettings
 {
-    [Option("-b|--bar <VALUE>")]
-    [TypeConverter(typeof(BarConverter))]
+    [CommandOption("-b|--bar <BAR>")]
     [Description("Resets the bar.")]
-    public string Bar { get;set; }
+    public string Bar { get; set; }
 }
 
-public sealed class QuxSettings
+public sealed class QuxSettings : BarSettings
 {
-    [Argument(0, "<VALUE>")]
+    [CommandArgument(0, "<QUX>")]
     [DefaultValue(1)]
     [Description("The flux capacitor threshold.")]
-    public int Qux { get;set; }
+    public int Qux { get; set; }
 }
 
 [Description("Quxxes the bar and foo")]
 public sealed class QuxCommand : Command<QuxSettings>
 {
-    public int Execute(BazSettings settings)
+    public int Execute(QuxSettings settings, ILookup<string, string> remaining)
     {
         return 0;
     }
@@ -88,7 +87,7 @@ Commands:
 Usage: example.exe foo [options] [command]
 
 Options:
-  -f|--foo [VALUE]    Sets the foo.
+  -f|--foo [FOO]    Sets the foo.
 
 Commands:
   bar         Performs the bar
@@ -100,7 +99,7 @@ Commands:
 Usage: example.exe foo bar [options] [command]
 
 Options:
-  -b|--bar <VALUE>    Resets the bar (required).
+  -b|--bar <BAR>    Resets the bar (required).
 
 Commands:
   qux         Quxxes the bar and foo
