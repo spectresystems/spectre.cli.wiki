@@ -6,7 +6,7 @@ public class AnimalSettings
     [Option("-a|--alive [VALUE]")]
     public bool IsAlive { get; set; }
 
-    [Option(0, "[LEGS]")]
+    [Argument(0, "[LEGS]")]
     public int Legs { get; set; }
 }
 
