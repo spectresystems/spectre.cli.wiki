@@ -5,6 +5,9 @@ public class AnimalSettings
 {
     [Option("-a|--alive [VALUE]")]
     public bool IsAlive { get; set; }
+
+    [Option(0, "[LEGS]")]
+    public int Legs { get; set; }
 }
 
 public class MammalSettings : AnimalSettings
@@ -47,6 +50,7 @@ config.AddCommand<AnimalSettings>("animal", animal =>
 ```
 ./program.exe animal --alive mammal --name Rufus dog 12 --good-boy
 
+Legs = 0
 Age=12
 GoodBoy=true
 Name=Rufus
@@ -62,6 +66,7 @@ config.AddCommand<DogCommand>("dog");
 ```
 ./program.exe dog 12 --good-boy --name Rufus --alive
 
+Legs = 0
 Age=12
 GoodBoy=true
 Name=Rufus
@@ -81,6 +86,26 @@ config.AddCommand<AnimalSettings>("animal", animal =>
 ```
 ./program.exe animal dog 12 --good-boy --name Rufus
 
+Legs = 0
+Age=12
+GoodBoy=true
+Name=Rufus
+IsAlive=false
+```
+
+## Test case #4
+
+```csharp
+config.AddCommand<AnimalSettings>("animal", animal =>
+{
+    animal.AddCommand<DogCommand>("dog");
+});
+```
+
+```
+./program.exe animal 4 dog 12 --good-boy --name Rufus
+
+Legs = 4
 Age=12
 GoodBoy=true
 Name=Rufus
