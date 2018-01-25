@@ -6,7 +6,7 @@ public class AnimalSettings
     [Option("-a|--alive [VALUE]")]
     public bool IsAlive { get; set; }
 
-    [Argument(0, "[LEGS]")]
+    [Argument(1, "[LEGS]")]
     public int Legs { get; set; }
 }
 
@@ -64,7 +64,7 @@ config.AddCommand<DogCommand>("dog");
 ```
 
 ```
-./program.exe dog 4 12 --good-boy --name Rufus --alive
+./program.exe dog 12 4 --good-boy --name Rufus --alive
 
 Legs = 4
 Age=12
